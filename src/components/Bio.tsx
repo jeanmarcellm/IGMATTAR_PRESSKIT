@@ -2,7 +2,7 @@ const lineup = ["Green Velvet", "Paul Oakenfold", "Jon Carter", "Van Helden", "B
 
 export function Bio() {
   return (
-    <section id="bio" className="border-t border-line">
+    <section id="bio" className="bg-bio">
       <div className="site-container section-y auto-grid">
         <div className="flex flex-col justify-between gap-10">
           <h2 className="font-display text-[clamp(72px,10vw,168px)] leading-[.85] font-black uppercase">

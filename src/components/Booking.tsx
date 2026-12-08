@@ -2,7 +2,7 @@ import { contacts, links } from "@/content/site";
 
 export function Booking() {
   return (
-    <section id="booking" className="border-t border-line">
+    <section id="booking" className="bg-booking">
       <div className="site-container section-y auto-grid">
         <div className="flex flex-col gap-8">
           <h2 className="font-display text-[clamp(80px,12vw,200px)] leading-[.85] font-black uppercase">

@@ -6,8 +6,8 @@ export function Label() {
   const spotifyHref = links.organicDiscoSpotify || links.spotify;
 
   return (
-    <section id="label" className="bg-accent text-bg">
-      <div className="site-container section-y auto-grid items-end">
+    <section id="label" className="bg-label text-bg">
+      <div className="site-container auto-grid items-end py-[clamp(160px,18vw,260px)]">
         <div className="flex flex-col gap-6">
           <p className="eyebrow">Own label</p>
           <h2 className="font-display text-[clamp(80px,12vw,200px)] leading-[.82] font-black uppercase">

@@ -27,7 +27,7 @@ export function SetsSection() {
   const visible = sets.filter((s) => filter === "all" || s.platform === filter);
 
   return (
-    <section id="sets" className="border-t border-line">
+    <section id="sets" className="bg-sets">
       <div className="site-container section-y flex flex-col gap-12">
         {/* Cabeçalho + filtro */}
         <div className="flex flex-wrap items-end justify-between gap-8">
@@ -62,8 +62,8 @@ export function SetsSection() {
         </div>
 
         {/* Player em destaque */}
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-0.5 border border-line bg-line">
-          <div className="relative min-h-[380px] overflow-hidden bg-surface">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] overflow-hidden rounded-[20px] bg-surface">
+          <div className="relative min-h-[380px] overflow-hidden bg-surface max-md:min-h-[240px]">
             <Image
               src={active.cover ?? "/images/igor-decks.png"}
               alt=""
@@ -100,7 +100,7 @@ export function SetsSection() {
                   type="button"
                   aria-current={isActive ? "true" : undefined}
                   onClick={() => setActiveId(s.id)}
-                  className={`grid w-full cursor-pointer grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-5 border-b border-line px-1 py-[22px] text-left hover:bg-surface ${
+                  className={`grid w-full cursor-pointer grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-x-5 gap-y-2 border-b max-md:grid-cols-[32px_minmax(0,1fr)] border-line px-1 py-[22px] text-left hover:bg-surface ${
                     isActive ? "text-accent" : "text-fg"
                   }`}
                 >
@@ -113,11 +113,11 @@ export function SetsSection() {
                     </span>
                     <span className="text-sm text-fg-3">{s.venue}</span>
                   </span>
-                  <span className="flex items-center gap-4 font-mono text-xs tracking-[.1em] text-fg-3">
+                  <span className="flex items-center gap-4 font-mono text-xs tracking-[.1em] text-fg-3 max-md:col-start-2">
                     <span className="rounded-full border border-line-3 px-2.5 py-1">
                       {platformLabel(s.platform)}
                     </span>
-                    <span className="max-sm:hidden">{s.duration}</span>
+                    <span>{s.duration}</span>
                   </span>
                 </button>
               </li>

@@ -2,19 +2,20 @@ import Image from "next/image";
 
 export function Residencies() {
   return (
-    <section id="residencias" className="relative overflow-hidden border-t border-line">
-      <div className="absolute top-0 right-0 h-full w-[min(55%,760px)]">
+    <section id="residencias" className="relative overflow-hidden">
+      {/* Desktop: foto à direita, altura total. Mobile: 100% largura × 560px no topo. */}
+      <div className="absolute top-0 right-0 h-full w-[min(55%,760px)] max-md:h-[560px] max-md:w-full">
         <Image
           src="/images/igor-decks.png"
           alt=""
           fill
-          sizes="(max-width: 1380px) 55vw, 760px"
-          className="object-cover"
+          sizes="(max-width: 759px) 100vw, (max-width: 1380px) 55vw, 760px"
+          className="object-cover object-[50%_25%]"
         />
       </div>
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,#0b0a0d_45%,rgba(11,10,13,.2)_100%)]" />
+      <div className="res-overlay absolute inset-0 max-md:bottom-auto max-md:h-[560px]" />
 
-      <div className="site-container section-y relative flex flex-col gap-12">
+      <div className="site-container relative flex flex-col gap-[clamp(28px,4vw,48px)] pt-[clamp(64px,9vw,128px)] pb-[clamp(64px,9vw,128px)] max-md:pt-[380px]">
         <p className="eyebrow text-accent">RESIDENT DJ · MALTA · SINCE 2022</p>
         <Image
           src="/images/cafe-del-mar-white.png"

@@ -13,6 +13,9 @@
   --color-fg-4: #8a8494;
   --color-muted: #5c5566;
   --color-accent: #c58cff;
+
+  /* Breakpoint mobile do design (v2): < 760px → `max-md:` */
+  --breakpoint-md: 760px;
 }
 
 @theme inline {
@@ -46,6 +49,63 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
   gap: clamp(40px, 6vw, 96px);
+}
+
+/* Fluidez entre seções (v2): sem bordas, as seções se mesclam por gradientes */
+@utility bg-sets {
+  background: radial-gradient(ellipse 70% 50% at 85% 0%, rgba(197, 140, 255, 0.1), rgba(197, 140, 255, 0) 70%);
+}
+
+@utility bg-bio {
+  background: linear-gradient(180deg, #0b0a0d 0%, #110e15 45%, #0b0a0d 100%);
+}
+
+/* Faixa roxa que nasce e morre no preto */
+@utility bg-label {
+  --fade: clamp(120px, 14vw, 200px);
+  background: linear-gradient(
+    180deg,
+    #0b0a0d 0,
+    #c58cff var(--fade),
+    #c58cff calc(100% - var(--fade)),
+    #0b0a0d 100%
+  );
+}
+
+@utility bg-booking {
+  background: radial-gradient(ellipse 60% 60% at 10% 100%, rgba(197, 140, 255, 0.12), rgba(197, 140, 255, 0) 70%);
+}
+
+@utility hero-overlay {
+  background:
+    linear-gradient(90deg, #0b0a0d 38%, rgba(11, 10, 13, 0) 75%),
+    linear-gradient(0deg, #0b0a0d 0%, rgba(11, 10, 13, 0) 40%);
+
+  @media (width < 760px) {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 10, 13, 0.35) 0%,
+      rgba(11, 10, 13, 0) 22%,
+      rgba(11, 10, 13, 0.15) 45%,
+      #0b0a0d 72%
+    );
+  }
+}
+
+@utility res-overlay {
+  background:
+    linear-gradient(180deg, #0b0a0d 0%, rgba(11, 10, 13, 0) 20%, rgba(11, 10, 13, 0) 80%, #0b0a0d 100%),
+    linear-gradient(90deg, #0b0a0d 45%, rgba(11, 10, 13, 0.2) 100%);
+
+  @media (width < 760px) {
+    background: linear-gradient(
+      180deg,
+      #0b0a0d 0%,
+      rgba(11, 10, 13, 0.1) 18%,
+      rgba(11, 10, 13, 0.2) 40%,
+      #0b0a0d 100%
+    );
+  }
 }
 
 html {
