@@ -7,17 +7,25 @@ import {
   type DJSet,
   type Platform,
   platformLabel,
+  platformName,
   sets,
   toEmbedUrl,
 } from "@/content/sets";
 
 type Filter = "all" | Platform;
 
+// "Todos" + só as plataformas que têm sets cadastrados
+const platforms = [...new Set(sets.map((s) => s.platform))];
 const filters: { key: Filter; label: string }[] = [
   { key: "all", label: "Todos" },
-  { key: "soundcloud", label: "SoundCloud" },
-  { key: "spotify", label: "Spotify" },
+  ...platforms.map((p) => ({ key: p, label: platformName(p) })),
 ];
+
+const profiles = [
+  { href: links.soundcloud, label: "SOUNDCLOUD ↗" },
+  { href: links.mixcloud, label: "MIXCLOUD ↗" },
+  { href: links.spotify, label: "SPOTIFY ↗" },
+].filter((p) => p.href);
 
 export function SetsSection() {
   const [filter, setFilter] = useState<Filter>("all");
@@ -69,7 +77,7 @@ export function SetsSection() {
               alt=""
               fill
               sizes="(max-width: 900px) 100vw, 50vw"
-              className="object-cover object-[50%_30%] opacity-50"
+              className={`object-cover opacity-50 ${active.cover ? "object-center" : "object-[50%_30%]"}`}
             />
             <div className="absolute inset-0 bg-[linear-gradient(0deg,#120f16_10%,rgba(18,15,22,.1)_70%)]" />
             <span className="absolute top-6 left-7 rounded-full bg-accent px-2.5 py-1 font-mono text-xs tracking-[.14em] text-bg">
@@ -126,8 +134,11 @@ export function SetsSection() {
         </ul>
 
         <div className="flex flex-wrap gap-3">
-          <ProfileLink href={links.soundcloud}>SOUNDCLOUD ↗</ProfileLink>
-          <ProfileLink href={links.spotify}>SPOTIFY ↗</ProfileLink>
+          {profiles.map((p) => (
+            <ProfileLink key={p.href} href={p.href}>
+              {p.label}
+            </ProfileLink>
+          ))}
         </div>
       </div>
     </section>
@@ -178,6 +189,21 @@ function Embed({ set }: { set: DJSet }) {
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
         loading="lazy"
         className="rounded-xl border-0"
+      />
+    );
+  }
+
+  if (set.platform === "mixcloud") {
+    return (
+      <iframe
+        key={src}
+        title={`${set.title} no Mixcloud`}
+        src={src}
+        width="100%"
+        height={120}
+        allow="autoplay"
+        loading="lazy"
+        className="border-0"
       />
     );
   }

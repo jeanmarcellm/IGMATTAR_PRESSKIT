@@ -43,14 +43,17 @@ export function Label() {
               </div>
             </>
           )}
-          <a
-            href={spotifyHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="self-start rounded-full bg-bg px-6 py-3.5 text-[15px] font-bold text-fg hover:bg-line-2"
-          >
-            Ouvir no Spotify ↗
-          </a>
+          {/* aparece quando houver link do Spotify (label ou perfil) em content/site.ts */}
+          {spotifyHref && (
+            <a
+              href={spotifyHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="self-start rounded-full bg-bg px-6 py-3.5 text-[15px] font-bold text-fg hover:bg-line-2"
+            >
+              Ouvir no Spotify ↗
+            </a>
+          )}
         </div>
       </div>
     </section>

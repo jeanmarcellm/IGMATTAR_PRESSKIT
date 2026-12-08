@@ -1,4 +1,4 @@
-export type Platform = "soundcloud" | "spotify";
+export type Platform = "soundcloud" | "mixcloud" | "spotify";
 
 export type DJSet = {
   id: string;
@@ -7,61 +7,68 @@ export type DJSet = {
   platform: Platform;
   duration: string;
   /**
-   * SoundCloud: URL pública do track/set (ex.: https://soundcloud.com/igor/set-name).
-   * Spotify: URL do track/álbum/playlist (ex.: https://open.spotify.com/playlist/<ID>).
+   * URL pública do set, sem parâmetros de rastreamento:
+   * - SoundCloud: https://soundcloud.com/<perfil>/<set>
+   * - Mixcloud: https://www.mixcloud.com/<perfil>/<set>/
+   * - Spotify: https://open.spotify.com/<track|album|playlist>/<ID>
    * Vazio = mostra o placeholder do player.
    */
   url: string;
-  /** Capa opcional em /public (ex.: /images/igor-decks.png). */
+  /** Capa opcional (local em /public ou remota liberada em next.config.ts). */
   cover?: string;
 };
 
-// Títulos e URLs ainda são placeholders — substituir pelos sets reais.
+// Mais recente primeiro: o primeiro set abre no player em destaque.
+// Títulos, durações e capas vêm dos próprios sets no SoundCloud/Mixcloud.
 export const sets: DJSet[] = [
   {
-    id: "set-01",
-    title: "[Nome do set 01]",
-    venue: "[Café del Mar Malta · Sunset session]",
+    id: "2026-session-i",
+    title: "2026 Session I",
+    venue: "Session · Fevereiro 2026",
+    platform: "mixcloud",
+    duration: "53:43",
+    url: "https://www.mixcloud.com/igorcesarcardosomattar/2026-session-i/",
+    cover:
+      "https://thumbnailer.mixcloud.com/unsafe/600x600/profile/6/4/b/9/7b9b-964e-422f-a193-c1a1d124b2a1",
+  },
+  {
+    id: "tora-manta-spring-2025",
+    title: "Live from Tora / Manta",
+    venue: "Malta · Spring 2025",
     platform: "soundcloud",
-    duration: "1:58:00",
-    url: "",
+    duration: "1:06:24",
+    url: "https://soundcloud.com/user-380147873/live-from-toramanta-malta-spring-2025",
+    cover: "https://i1.sndcdn.com/artworks-GjVzYNGXJSYbiP92-Y145NQ-t500x500.jpg",
   },
   {
-    id: "set-02",
-    title: "[Nome do set 02]",
-    venue: "[Miracles · Beach club]",
+    id: "sexy-vibes-loa",
+    title: "Sexy Vibes",
+    venue: "Live from LOA · Malta · Março 2025",
     platform: "soundcloud",
-    duration: "2:10:00",
-    url: "",
+    duration: "59:11",
+    url: "https://soundcloud.com/user-380147873/igor-mattar-sexy-vibes-live-from-loa-malta",
+    cover: "https://i1.sndcdn.com/artworks-3dTijzdki8n4SSro-kT8dAw-t500x500.jpg",
   },
   {
-    id: "od-release",
-    title: "[Organic Disco · Release]",
-    venue: "[EP / single autoral]",
-    platform: "spotify",
-    duration: "6:42",
-    url: "",
-  },
-  {
-    id: "set-03",
-    title: "[Nome do set 03]",
-    venue: "[Local · Data]",
-    platform: "soundcloud",
-    duration: "1:30:00",
-    url: "",
-  },
-  {
-    id: "od-playlist",
-    title: "[Organic Disco · Playlist]",
-    venue: "[Curadoria do label]",
-    platform: "spotify",
-    duration: "24 faixas",
-    url: "",
+    id: "manta-summer-24",
+    title: "Poolside Classics",
+    venue: "Live at Manta by the Sea · Malta · Summer 24",
+    platform: "mixcloud",
+    duration: "2:59:00",
+    url: "https://www.mixcloud.com/igorcesarcardosomattar/igor-mattar-live-at-manta-by-the-sea-malta-summer-24-poolside-afternoon/",
+    cover:
+      "https://thumbnailer.mixcloud.com/unsafe/600x600/extaudio/6/0/5/7/1a0a-6316-4710-8f90-75decc30246d",
   },
 ];
 
-export const platformLabel = (p: Platform) =>
-  p === "spotify" ? "SPOTIFY" : "SOUNDCLOUD";
+const labels: Record<Platform, { short: string; name: string }> = {
+  soundcloud: { short: "SOUNDCLOUD", name: "SoundCloud" },
+  mixcloud: { short: "MIXCLOUD", name: "Mixcloud" },
+  spotify: { short: "SPOTIFY", name: "Spotify" },
+};
+
+export const platformLabel = (p: Platform) => labels[p].short;
+export const platformName = (p: Platform) => labels[p].name;
 
 /** Converte a URL pública do Spotify (open.spotify.com/<tipo>/<id>) em URL de embed. */
 export function spotifyEmbedUrl(url: string): string | null {
@@ -75,7 +82,16 @@ export function spotifyEmbedUrl(url: string): string | null {
 /** Gera a URL do iframe oficial por plataforma. */
 export function toEmbedUrl(set: DJSet): string | null {
   if (!set.url) return null;
+
   if (set.platform === "spotify") return spotifyEmbedUrl(set.url);
+
+  if (set.platform === "mixcloud") {
+    // O widget recebe o caminho do set (/<perfil>/<set>/) no parâmetro feed.
+    const path = new URL(set.url).pathname;
+    const params = new URLSearchParams({ hide_cover: "1", feed: path });
+    return `https://player-widget.mixcloud.com/widget/iframe/?${params.toString()}`;
+  }
+
   const params = new URLSearchParams({
     url: set.url,
     color: "#c58cff",
